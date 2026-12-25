@@ -197,7 +197,7 @@ body.solo .slide{width:1600px;max-width:none;border-radius:0;box-shadow:none}
 <script>document.querySelectorAll(".fig").forEach(f=>f.addEventListener("click",e=>{e.stopPropagation();f.classList.toggle("big")}));document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".fig.big").forEach(f=>f.classList.remove("big"))});
 
 (()=>{
-const N=5,NEXT="V20H-S01.html",PREV="OD3-S02.html",H=362;
+const N=5,NEXT="OD4-S01.html",PREV="OD3-S02.html",H=362;
 const b=document.body,$=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const hp=new URLSearchParams(location.hash.slice(1));
 const solo=hp.get('solo')==='1';if(solo)b.classList.add('solo');
