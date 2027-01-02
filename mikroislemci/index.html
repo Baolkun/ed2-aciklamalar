@@ -279,7 +279,8 @@ body.all .or .r::before{display:none!important}
 .bt th,.bt td{text-align:center!important;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;padding:5px 6px!important}
 .bt .z0{background:#fdf0ee}.bt .z1{background:#fff3dc}.bt .z2{background:#f0ebfb}.bt .z3{background:#eaf6ef}
 .adk .fig,.sema{margin:0}
-.det .sema svg{max-width:1050px;margin:0 auto;display:block}
+.sema svg{display:block;width:100%;height:auto}
+.det .sema svg{max-width:1050px;margin:0 auto}
 .lbr{border:1px solid #cfc3ee;border-radius:12px;overflow:hidden;background:#fff}
 .lbb{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#efe9fb;color:#4b3590;padding:8px 14px}
 .lbb span{flex:1}
@@ -304,8 +305,8 @@ body.all .or .r::before{display:none!important}
 .krt a:hover,.krt a:focus-visible{border-color:var(--acc);background:#faf8ff}
 .krt b{display:block;font-size:18px;color:#4b3590;margin-bottom:4px}
 .krt span{font-size:15.5px;color:#47505a}
-.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin-top:14px}
-.dl section{margin:0;background:#fff;border-radius:12px;padding:14px 20px 16px;box-shadow:0 1px 4px #0001}
+.dl{columns:3 420px;column-gap:14px;margin-top:14px}
+.dl section{display:inline-block;width:100%;box-sizing:border-box;margin:0 0 14px;background:#fff;border-radius:12px;padding:14px 20px 16px;box-shadow:0 1px 4px #0001}
 .dl h2{margin:0 0 4px;font-size:19px}
 .dl p{margin:0 0 8px;color:#555d68;font-size:15.5px}
 .dl a{display:flex;gap:12px;align-items:baseline;padding:8px 10px;border-radius:8px;text-decoration:none;color:#1f2328;font-size:17px;border-top:1px solid #eef0f3}
@@ -340,6 +341,9 @@ main{max-width:1900px;padding:16px 20px 60px}
 .za>.zsag{grid-column:2;grid-row:1/span 2;margin:0}
 .za>.hrk{grid-column:1;grid-row:2;margin:0}
 .za.yok>.hrk{grid-column:2;grid-row:1}
+.za.yok:not(:has(>.hrk)){display:block}
+.za.yok:not(:has(>.hrk)) .ne{columns:2;column-gap:44px}
+.za.yok:not(:has(>.hrk)) .ne p{break-inside:avoid}
 .ne p:last-child{margin-bottom:0}
 .zsag .fig{display:flex;flex-direction:column;justify-content:center}
 .fig svg{width:100%}
@@ -414,5 +418,73 @@ main{max-width:1900px;padding:16px 20px 60px}
 }
 @media print{.or .r:not(.on)>*{visibility:visible}.or .r::before{display:none!important}.stp{border:1px solid #ccc}}
 @media(max-width:600px){.kd{grid-template-columns:minmax(0,1fr)}.ks{grid-template-columns:minmax(0,1fr)}}
-</style></head><body><nav class="courses"><a class="home" href="../index.html">Ders Açıklamaları</a><a href="../ed2/index.html">ED2</a><a href="../emat/index.html">EMAT</a><a href="../mikrodalga/index.html">Mikrodalga</a><a href="../haberlesme/index.html">Haberleşme</a><a href="../mikroislemci/index.html" class="cur">Mikroişlemci</a></nav><main style="--acc:#6a4bb5"><div class="head"><h1>Mikroişlemci</h1><p class="sub">8086 işlemcisi, assembly kodu ve 8255 ile dış dünyaya bağlanmak. Sıfırdan anlatım ve çıkmış sorular.</p><div class="krt"><a href="temel.html"><b>Sıfırdan final dersi (buradan başla)</b><span>Hiçbir şey bilmediğini varsayarak: lambadan başlar, kod yazmaya ve 8255 sayıcısına kadar gider. Her derste tek fikir, şekil, örnek ve küçük sorular →</span></a><a href="temel.html#harita"><b>Bu sınav nasıl bir sınav?</b><span>Çıkmış finalin soru soru puanı, hocanın dikkat ettiği yerler, ezberlemen gerekmeyenler →</span></a></div></div><div class="dl"><section><h2>Bölüm 1: Alfabe</h2><p>Sayılar ve yazmaçlar. Gerisi bunun üstüne kurulu, acele etme.</p><a href="temel.html#k1" data-k="1" data-n="7"><b>1</b><span>Sekiz lamba: bit, bayt ve hex sayı</span><i>7 soru</i></a><a href="temel.html#k2" data-k="2" data-n="7"><b>2</b><span>Eksi sayılar: sayaç geri sararsa</span><i>7 soru</i></a><a href="temel.html#k3" data-k="3" data-n="6"><b>3</b><span>Yazmaçlar: işlemcinin tezgâhı</span><i>6 soru</i></a></section><section><h2>Bölüm 2: Assembly’ye başlangıç</h2><p>Kod nasıl çalışır, nasıl yazılır. Yazdığın her kodu sayfada çalıştırıp deneyebilirsin.</p><a href="temel.html#k4" data-k="4" data-n="6"><b>4</b><span>İlk kodun: tarifi satır satır yapan aşçı</span><i>6 soru</i></a><a href="temel.html#k5" data-k="5" data-n="6"><b>5</b><span>Etiketli kutular: bellekte değişken</span><i>6 soru</i></a><a href="temel.html#k6" data-k="6" data-n="6"><b>6</b><span>CMP ve bayraklar: pazar terazisi</span><i>6 soru</i></a><a href="temel.html#k7" data-k="7" data-n="5"><b>7</b><span>Eğer: yoldaki tabela</span><i>5 soru</i></a><a href="temel.html#k8" data-k="8" data-n="6"><b>8</b><span>Büyük mü, küçük mü: iki ayrı tabela</span><i>6 soru</i></a><a href="temel.html#k9" data-k="9" data-n="5"><b>9</b><span>Döngü: geriye sayan antrenör</span><i>5 soru</i></a><a href="temel.html#k10" data-k="10" data-n="6"><b>10</b><span>Dizi: apartmandaki posta kutuları</span><i>6 soru</i></a><a href="temel.html#k11" data-k="11" data-n="6"><b>11</b><span>Kod okuma: her tura bir satır</span><i>6 soru</i></a><a href="temel.html#k12" data-k="12" data-n="5"><b>12</b><span>Akış diyagramını koda çevir</span><i>5 soru</i></a><a href="temel.html#k13" data-k="13" data-n="5"><b>13</b><span>Kalıp satırlar: dilekçenin başı ve sonu</span><i>5 soru</i></a></section><section><h2>Bölüm 3: 8255 ve sayıcı</h2><p>Finalin 30 puanlık son sorusu, parça parça. İlk beş ders 15 puan eder ve çok az kod ister.</p><a href="temel.html#k14" data-k="14" data-n="5"><b>14</b><span>Port: aynı numara, başka kapı</span><i>5 soru</i></a><a href="temel.html#k15" data-k="15" data-n="6"><b>15</b><span>8255 ve kontrol kelimesi: kapıların levhası</span><i>6 soru</i></a><a href="temel.html#k16" data-k="16" data-n="6"><b>16</b><span>Adres: sokaktaki dört çift numara</span><i>6 soru</i></a><a href="temel.html#k17" data-k="17" data-n="6"><b>17</b><span>74138: yalnız doğru zili çalan kapıcı</span><i>6 soru</i></a><a href="temel.html#k18" data-k="18" data-n="6"><b>18</b><span>Anahtar ve gösterge: hangi tel nereye?</span><i>6 soru</i></a><a href="temel.html#k19" data-k="19" data-n="6"><b>19</b><span>Rakamı kibritle çiz: 7 parçalı gösterge</span><i>6 soru</i></a><a href="temel.html#k20" data-k="20" data-n="5"><b>20</b><span>İki rakam, tek tel takımı: çizgi film hilesi</span><i>5 soru</i></a><a href="temel.html#k21" data-k="21" data-n="8"><b>21</b><span>Sayıcının kodu: dört küçük iş</span><i>8 soru</i></a></section></div></main><script>(()=>{let d={};try{d=JSON.parse(localStorage.getItem('mikrotemel1')||'{}')||{}}catch(e){}
+.tlg{display:grid;gap:12px 40px;align-items:center}
+.tlg label{display:block;font-size:17px;font-weight:600}
+.tlg label b{font:700 24px ui-monospace,SFMono-Regular,Menlo,monospace;color:#4b3590;margin-left:6px}
+.tlg input{display:block;width:100%;margin:10px 0 0;accent-color:#6a4bb5}
+.tls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tls button{font:600 15px system-ui,sans-serif;padding:6px 13px;border:1px solid #c9bdec;border-radius:8px;background:#fff;color:#4b3590;cursor:pointer}
+.tlg .ls,.kvw .ls{line-height:1.75}
+.kog,.eng,.ygg,.btg{display:grid;gap:14px 36px}
+.tpl{border-collapse:collapse;font:600 25px ui-monospace,SFMono-Regular,Menlo,monospace;align-self:start}
+.tpl td,.tpl th{text-align:center;padding:2px 11px;border:0}
+.tpl th{font-weight:700;color:#5a626c;text-align:right}
+.tpl .eld td,.tpl .eld th{font-size:15px;color:#c96a0b;height:24px}
+.tpl .eld th{font-family:system-ui,sans-serif;font-weight:600}
+.tpl u{color:#c96a0b;text-decoration:none}
+.tpl .snc td,.tpl .snc th{border-top:2.5px solid #1f2328;color:#1b8a4a}
+.tpl .yz{font:500 16px system-ui,sans-serif;color:#47505a;text-align:left;padding-left:20px}
+.tpl .snc .yz{border-top:0;color:#1f2328}
+.trf{background:#fff;border:1px solid #e3dcf4;border-radius:10px;padding:11px 16px;align-self:start}
+.trf>b{display:block;margin-bottom:7px;color:#4b3590}
+.trf span{display:inline-block;font:600 17px ui-monospace,SFMono-Regular,Menlo,monospace;background:#f0ebfb;border-radius:7px;padding:4px 11px;margin:0 8px 6px 0}
+.trf p{margin:5px 0 0;font-size:16px;color:#47505a}
+.srt4>b{display:block;font-size:17px;color:#4b3590;margin-bottom:6px}
+.srt4>div{display:flex}
+.srt4 span{flex:1;text-align:center}
+.srt4 small{display:block;font:500 14px ui-monospace,SFMono-Regular,Menlo,monospace;color:#5a626c;margin-bottom:3px}
+.srt4 em{display:block;font:700 23px ui-monospace,SFMono-Regular,Menlo,monospace;border:2px solid #aab2bb;margin-left:-2px;padding:10px 4px}
+.srt4 p{margin:8px 0 0;font-size:16px;color:#333a42}
+.b0 em{background:#fdf0ee;color:#b3261e}.b1 em{background:#fff3dc;color:#9a4f05}.b2 em{background:#eaf6ef;color:#1b6b3c}.b3 em{background:#eef5fc;color:#2c6fbb}
+.ygg{align-items:start}
+.ygg .izt,.btg .izt,.kzb .izt{border:0;background:none;padding:0}
+.ygg .izt small{font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;opacity:.75}
+.ygy{font-size:18px;line-height:1.6;margin:14px 0 12px;min-height:4.8em}
+.ygg .drm span{font-size:17px;padding:4px 11px}
+.ygg .drm .dg,.drm .dg{background:#fff3c4;border-color:#e0b93c}
+.kul{max-width:520px}
+.ygk{display:flex;flex-direction:column;justify-content:flex-end;min-height:272px}
+.tbk{display:grid;grid-template-columns:74px minmax(0,1fr) 54px 130px;align-items:center;gap:8px}
+.tbk small,.tbn small{font:600 15px ui-monospace,SFMono-Regular,Menlo,monospace;color:#5a626c;text-align:right}
+.tbk b{font:700 19px ui-monospace,SFMono-Regular,Menlo,monospace;text-align:center;border:2px solid #8fb3d9;background:#eef5fc;border-radius:16px;padding:6px 8px;margin-top:4px}
+.tbk.ust b{background:#fff3c4;border-color:#e0b93c}
+.tbk i{font-style:normal;font-size:15px;color:#47505a}
+.tbk u,.tbn u{text-decoration:none;font:800 15px ui-monospace,SFMono-Regular,Menlo,monospace;color:#6a4bb5;white-space:nowrap}
+.tbn{display:grid;grid-template-columns:74px minmax(0,1fr) 54px 130px;align-items:center;gap:8px;margin-top:6px}
+.tbn span{border-top:4px solid #59606a;padding-top:5px;text-align:center;font-size:15px;color:#47505a}
+.kul p{margin:10px 0 0 82px;font-size:17px}.kul p b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.kzb{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.kzb span{font:600 15px ui-monospace,SFMono-Regular,Menlo,monospace;color:#4b3590}
+.bts{display:flex;align-items:center;gap:14px;margin:8px 0}
+.bts>b{flex:none;width:66px;font-size:17px}
+.bts em{font:700 21px ui-monospace,SFMono-Regular,Menlo,monospace;color:#4b3590}
+.btl{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;flex:1;max-width:620px}
+.btl button,.btl span{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:50%;border:2px solid #7a828c;background:#e4e7eb;color:#4a515a;font:700 19px ui-monospace,SFMono-Regular,Menlo,monospace;padding:0;min-width:0}
+.btl button{cursor:pointer}
+.btl .yan{background:#ffd84d;border-color:#b98900;color:#3d2e00}
+.btl .deg{outline:3px solid #b3261e;outline-offset:2px}
+.btg .izt button{font-size:17px;padding:8px 20px}
+@media screen and (min-width:1100px){
+.tlg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.kog{grid-template-columns:minmax(0,11fr) minmax(0,9fr)}
+.eng{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.ygg{grid-template-columns:minmax(0,11fr) minmax(0,9fr)}
+.btg{grid-template-columns:minmax(0,11fr) minmax(0,9fr);align-items:center}
+.dene:has(.kvw){display:flex;flex-wrap:wrap;align-items:center;gap:4px 40px}
+.dene:has(.kvw)>b{flex:1 0 100%}
+.kvw{display:flex;flex-wrap:wrap;align-items:center;gap:6px 40px}.kvw .ls{margin:0}
+}
+@media screen and (min-width:1420px){.idx:has(>.g:nth-child(4)){display:block;columns:4;column-gap:26px}.idx:has(>.g:nth-child(4))>.g{margin:0;padding:4px 0 10px}.dgr>.r:last-child:nth-child(3n+1){grid-column:1/-1}.dgr>.r:last-child:nth-child(3n+2){grid-column:span 2}.dgr:has(>.r:last-child:nth-child(4)){grid-template-columns:1fr 1fr}.dgr:has(>.r:last-child:nth-child(4))>.r:last-child{grid-column:auto}}
+@media(max-width:600px){.kag .tw table:has(th:nth-child(5)) :is(th,td){padding-left:6px;padding-right:6px}.or .izs :is(th,td){padding-left:4px;padding-right:4px}.or .izs :is(th,td):first-child{padding-left:8px}.tpl{font-size:20px}.tpl td,.tpl th{padding:2px 5px}.tpl .yz{display:none}.tpl .snc .yz{display:table-cell;font-size:13px;padding-left:8px}.tbk,.tbn{grid-template-columns:58px minmax(0,1fr) 46px 62px;gap:5px}.tbk i{font-size:12.5px}.tbk b{font-size:16px}.tbk u,.tbn u{font-size:13px}.srt4 em{font-size:18px;padding:8px 2px}.srt4 small{font-size:12px}.bts{gap:8px}.bts>b{width:54px;font-size:15px}.bts em{font-size:16px}.btl{gap:3px}.btl button,.btl span{font-size:14px;border-width:1.5px}.btl .deg{outline-width:2px;outline-offset:0}}
+</style></head><body><nav class="courses"><a class="home" href="../index.html">Ders Açıklamaları</a><a href="../ed2/index.html">ED2</a><a href="../emat/index.html">EMAT</a><a href="../mikrodalga/index.html">Mikrodalga</a><a href="../haberlesme/index.html">Haberleşme</a><a href="../mikroislemci/index.html" class="cur">Mikroişlemci</a></nav><main style="--acc:#6a4bb5"><div class="head"><h1>Mikroişlemci</h1><p class="sub">8086 işlemcisi, assembly kodu ve 8255 ile dış dünyaya bağlanmak. Sıfırdan anlatım ve çıkmış sorular.</p><div class="krt"><a href="temel.html"><b>Sıfırdan final dersi (buradan başla)</b><span>Hiçbir şey bilmediğini varsayarak: lambadan başlar, kod yazmaya ve 8255 sayıcısına kadar gider. Her derste tek fikir, şekil, örnek ve küçük sorular →</span></a><a href="temel.html#harita"><b>Bu sınav nasıl bir sınav?</b><span>Çıkmış finalin soru soru puanı, hocanın dikkat ettiği yerler, ezberlemen gerekmeyenler →</span></a><a href="defter.html"><b>Çıkmışlar: defterle çöz</b><span>Çıkmış final ve vize. Çözüm kapalı; önce sen yazıyorsun, sonra satır satır açıyorsun →</span></a></div></div><div class="dl"><section><h2>Bölüm 1: Alfabe</h2><p>Sayılar ve yazmaçlar. Gerisi bunun üstüne kurulu, acele etme.</p><a href="temel.html#k1" data-k="1" data-n="7"><b>1</b><span>Sekiz lamba: bit, bayt ve hex sayı</span><i>7 soru</i></a><a href="temel.html#k2" data-k="2" data-n="7"><b>2</b><span>Eksi sayılar: sayaç geri sararsa</span><i>7 soru</i></a><a href="temel.html#k3" data-k="3" data-n="6"><b>3</b><span>Yazmaçlar: işlemcinin tezgâhı</span><i>6 soru</i></a></section><section><h2>Bölüm 2: Assembly’ye başlangıç</h2><p>Kod nasıl çalışır, nasıl yazılır. Yazdığın her kodu sayfada çalıştırıp deneyebilirsin.</p><a href="temel.html#k4" data-k="4" data-n="6"><b>4</b><span>İlk kodun: tarifi satır satır yapan aşçı</span><i>6 soru</i></a><a href="temel.html#k5" data-k="5" data-n="6"><b>5</b><span>Etiketli kutular: bellekte değişken</span><i>6 soru</i></a><a href="temel.html#k6" data-k="6" data-n="6"><b>6</b><span>CMP ve bayraklar: pazar terazisi</span><i>6 soru</i></a><a href="temel.html#k7" data-k="7" data-n="5"><b>7</b><span>Eğer: yoldaki tabela</span><i>5 soru</i></a><a href="temel.html#k8" data-k="8" data-n="6"><b>8</b><span>Büyük mü, küçük mü: iki ayrı tabela</span><i>6 soru</i></a><a href="temel.html#k9" data-k="9" data-n="5"><b>9</b><span>Döngü: geriye sayan antrenör</span><i>5 soru</i></a><a href="temel.html#k10" data-k="10" data-n="6"><b>10</b><span>Dizi: apartmandaki posta kutuları</span><i>6 soru</i></a><a href="temel.html#k11" data-k="11" data-n="6"><b>11</b><span>Kod okuma: her tura bir satır</span><i>6 soru</i></a><a href="temel.html#k12" data-k="12" data-n="5"><b>12</b><span>Akış diyagramını koda çevir</span><i>5 soru</i></a><a href="temel.html#k13" data-k="13" data-n="5"><b>13</b><span>Kalıp satırlar: dilekçenin başı ve sonu</span><i>5 soru</i></a></section><section><h2>Bölüm 3: 8255 ve sayıcı</h2><p>Finalin 30 puanlık son sorusu, parça parça. İlk beş ders 15 puan eder ve çok az kod ister.</p><a href="temel.html#k14" data-k="14" data-n="5"><b>14</b><span>Port: aynı numara, başka kapı</span><i>5 soru</i></a><a href="temel.html#k15" data-k="15" data-n="6"><b>15</b><span>8255 ve kontrol kelimesi: kapıların levhası</span><i>6 soru</i></a><a href="temel.html#k16" data-k="16" data-n="6"><b>16</b><span>Adres: sokaktaki dört çift numara</span><i>6 soru</i></a><a href="temel.html#k17" data-k="17" data-n="6"><b>17</b><span>74138: yalnız doğru zili çalan kapıcı</span><i>6 soru</i></a><a href="temel.html#k18" data-k="18" data-n="6"><b>18</b><span>Anahtar ve gösterge: hangi tel nereye?</span><i>6 soru</i></a><a href="temel.html#k19" data-k="19" data-n="6"><b>19</b><span>Rakamı kibritle çiz: 7 parçalı gösterge</span><i>6 soru</i></a><a href="temel.html#k20" data-k="20" data-n="5"><b>20</b><span>İki rakam, tek tel takımı: çizgi film hilesi</span><i>5 soru</i></a><a href="temel.html#k21" data-k="21" data-n="8"><b>21</b><span>Sayıcının kodu: dört küçük iş</span><i>8 soru</i></a></section><section><h2>Bölüm 4: Kısa sorular</h2><p>Finalin ilk dört sorusu, 40 puan. Ezber değil; her birinin bir sahnesi var.</p><a href="temel.html#k22" data-k="22" data-n="6"><b>22</b><span>8086’nın kimlik kartı: mutfakta iki kişi</span><i>6 soru</i></a><a href="temel.html#k23" data-k="23" data-n="6"><b>23</b><span>Kesim ve ofset: mahalle ile kapı numarası</span><i>6 soru</i></a><a href="temel.html#k24" data-k="24" data-n="6"><b>24</b><span>Adresleme: paranın yerini söylemenin altı yolu</span><i>6 soru</i></a><a href="temel.html#k25" data-k="25" data-n="6"><b>25</b><span>Big endian, little endian: hangi uç önce?</span><i>6 soru</i></a><a href="temel.html#k26" data-k="26" data-n="6"><b>26</b><span>Yığın: son konan tabak ilk alınır</span><i>6 soru</i></a><a href="temel.html#k27" data-k="27" data-n="7"><b>27</b><span>Kesme: kapı çalınca kitaba ayraç koymak</span><i>7 soru</i></a><a href="temel.html#k28" data-k="28" data-n="7"><b>28</b><span>Çarpma ve bölme: sonuç iki ekrana taşar</span><i>7 soru</i></a><a href="temel.html#k29" data-k="29" data-n="7"><b>29</b><span>Bit işlemleri: duvardaki üç panel</span><i>7 soru</i></a></section><section><h2>Bölüm 5: Deneme sınavı</h2><p>Finalle aynı düzen, başka sayılar. Toplam 90 dakika; önce kâğıda yaz, sonra kutulara geçir.</p><a href="temel.html#k30" data-k="30" data-n="21"><b>30</b><span>Deneme: kısa sorular</span><i>21 soru</i></a><a href="temel.html#k31" data-k="31" data-n="7"><b>31</b><span>Deneme: kod okuma ve akış diyagramı</span><i>7 soru</i></a><a href="temel.html#k32" data-k="32" data-n="9"><b>32</b><span>Deneme: 8255 ve sayıcı</span><i>9 soru</i></a></section></div></main><script>(()=>{let d={};try{d=JSON.parse(localStorage.getItem('mikrotemel1')||'{}')||{}}catch(e){}
 document.querySelectorAll('.dl a').forEach(a=>{const n=+a.dataset.n;let k=0;for(let i=1;i<=n;i++)if(d['k'+a.dataset.k+'-'+i])k++;const s=a.querySelector('i');if(k===n)a.classList.add('ok');if(k&&k<n)s.textContent=k+' / '+n+' soru bitti'})})()</script></body></html>
